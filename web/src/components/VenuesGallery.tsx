@@ -88,6 +88,10 @@ function getVenueSearchText(venue: VenueRow) {
   );
 }
 
+function getVenueGeographyText(venue: VenueRow) {
+  return normalize([venue.location, venue.excerpt].filter(Boolean).join(" "));
+}
+
 function matchesAny(value: string, words: string[]) {
   return words.some((word) => value.includes(normalize(word)));
 }
@@ -96,6 +100,8 @@ function matchesFilter(venue: VenueRow, filter: FilterOption) {
   if (filter === "Все") return true;
 
   const value = getVenueSearchText(venue);
+  const geography = getVenueGeographyText(venue);
+  const location = normalize(venue.location);
 
   if (filter === "Винодельни") {
     return matchesAny(value, [
@@ -112,14 +118,14 @@ function matchesFilter(venue: VenueRow, filter: FilterOption) {
   }
 
   if (filter === "Побережье") {
-    return matchesAny(value, [
+    return matchesAny(geography, [
       "побереж",
-      "море",
-      "морской",
-      "берег",
-      "пляж",
       "черное море",
       "чёрное море",
+      "у моря",
+      "вид на море",
+      "морск",
+      "пляж",
       "адлер",
       "сочи",
       "геленджик",
@@ -129,40 +135,57 @@ function matchesFilter(venue: VenueRow, filter: FilterOption) {
   }
 
   if (filter === "Загородные") {
-    return matchesAny(value, [
+    return matchesAny(geography, [
       "загород",
-      "загородный",
-      "загородная",
       "коттедж",
       "усадьб",
-      "вилла",
-      "villa",
-      "лес",
-      "парк",
       "резиденц",
-      "территория",
-      "природа",
+      "станиц",
+      "сельское поселение",
+      "хутор",
+      "район",
       "горы",
     ]);
   }
 
   if (filter === "Краснодар") {
-    return matchesAny(value, ["краснодар", "краснодарский"]);
+    return (
+      location === "краснодар" ||
+      location.includes("г. краснодар") ||
+      location.includes("от краснодара")
+    );
   }
 
   if (filter === "Сочи") {
-    return matchesAny(value, ["сочи", "адлер", "красная поляна"]);
+    return matchesAny(geography, ["сочи", "адлер", "красная поляна"]);
   }
 
   return true;
 }
 
-function extractCapacityNumbers(capacity?: string | null): number[] {
-  if (!capacity) return [];
+function getCapacityRange(
+  capacity?: string | null,
+): { min: number; max: number } | null {
+  const value = normalize(capacity);
+  if (!value) return null;
 
-  const matches = capacity.match(/\d+/g);
+  const numbers = value
+    .match(/\d+/g)
+    ?.map(Number)
+    .filter((number) => Number.isFinite(number));
 
-  return matches ? matches.map(Number).filter((n) => Number.isFinite(n)) : [];
+  if (!numbers?.length) return null;
+
+  if (numbers.length === 1) {
+    const number = numbers[0];
+
+    if (value.includes("до ")) return { min: 0, max: number };
+    if (value.includes("от ")) return { min: number, max: Infinity };
+
+    return { min: number, max: number };
+  }
+
+  return { min: Math.min(...numbers), max: Math.max(...numbers) };
 }
 
 function matchesGuests(
@@ -171,15 +194,15 @@ function matchesGuests(
 ) {
   if (guests === "Все") return true;
 
-  const numbers = extractCapacityNumbers(capacity);
-  if (!numbers.length) return false;
+  const range = getCapacityRange(capacity);
+  if (!range) return false;
 
-  const min = Math.min(...numbers);
-  const max = Math.max(...numbers);
+  const overlaps = (min: number, max: number) =>
+    range.max >= min && range.min <= max;
 
-  if (guests === "До 30") return min <= 30 || max <= 30;
-  if (guests === "50-100") return max >= 50 && min <= 100;
-  if (guests === "100-200") return max >= 100 && min <= 200;
+  if (guests === "До 30") return overlaps(0, 30);
+  if (guests === "50-100") return overlaps(50, 100);
+  if (guests === "100-200") return overlaps(100, 200);
 
   return true;
 }
