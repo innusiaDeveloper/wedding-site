@@ -39,7 +39,7 @@ function Tile({
 
       <div className="relative lg:grid lg:grid-cols-[1fr_1.4fr] lg:min-h-[600px]">
         <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-14">
-          <div className="inline-flex items-center gap-2 rounded-full border border-brand-dark/10 bg-brand-paper/70 px-5 py-2.5 font-ui text-[11px] uppercase tracking-[0.14em] text-brand-brown/60">
+          <div className="inline-flex self-start items-center gap-2 rounded-full border border-brand-dark/10 bg-brand-paper/70 px-5 py-2.5 font-ui text-[11px] uppercase tracking-[0.14em] text-brand-brown/60">
             <span className="h-2 w-2 rounded-full bg-brand-green" />
             {eyebrow}
           </div>
@@ -99,7 +99,7 @@ export function HomeTiles({
 
       <div className="grid gap-12">
         <Tile
-          eyebrow="Раздел сайта"
+          eyebrow="Истории наших пар"
           title="Портфолио"
           text="Истории свадеб, детали, атмосфера и визуальные серии."
           href="/portfolio"
@@ -108,7 +108,7 @@ export function HomeTiles({
         />
 
         <Tile
-          eyebrow="Раздел сайта"
+          eyebrow="Места для свадьбы"
           title="Площадки"
           text="Подборка красивых мест и мои рекомендации."
           href="/venues"
