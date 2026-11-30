@@ -106,13 +106,8 @@ function matchesFilter(venue: VenueRow, filter: FilterOption) {
   if (filter === "Винодельни") {
     return matchesAny(value, [
       "винодель",
-      "винодельня",
-      "виноград",
-      "винный",
-      "винная",
       "шато",
       "chateau",
-      "wine",
       "winery",
     ]);
   }
