@@ -332,6 +332,26 @@ export default async function VenuePage({
                   {venue.excerpt}
                 </p>
               ) : null}
+
+              {websiteUrl ? (
+                <a
+                  href={websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="
+                    mt-5 inline-flex items-center justify-center gap-2
+                    rounded-2xl border border-white/35 bg-black/15
+                    px-5 py-2.5 font-ui text-sm font-medium text-white
+                    backdrop-blur-sm transition-all duration-300
+                    hover:border-white/60 hover:bg-black/25
+                    focus:outline-none focus-visible:ring-2
+                    focus-visible:ring-white/60
+                  "
+                >
+                  Официальный сайт площадки
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ) : null}
             </div>
           </div>
         </header>
@@ -374,27 +394,8 @@ export default async function VenuePage({
             </p>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-6">
             <QuickConsultationButton />
-
-            {websiteUrl ? (
-              <a
-                href={websiteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="
-                  inline-flex items-center justify-center rounded-2xl
-                  border border-brand-dark/20 bg-brand-paper px-6 py-3
-                  font-ui text-sm font-medium text-brand-dark
-                  transition-all duration-300
-                  hover:border-brand-green/40 hover:text-brand-deep
-                  focus:outline-none focus-visible:ring-2
-                  focus-visible:ring-brand-green/40
-                "
-              >
-                Официальный сайт
-              </a>
-            ) : null}
           </div>
         </section>
 
