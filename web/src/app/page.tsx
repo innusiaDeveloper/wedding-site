@@ -6,7 +6,6 @@ import { AwardsSection } from "@/components/AwardsSection";
 import { HomeTiles } from "@/components/HomeTiles";
 import { BudgetCalculator } from "@/components/BudgetCalculator";
 import { SpecialOffers } from "@/components/SpecialOffers";
-import { SpecialOfferPopup } from "@/components/SpecialOfferPopup";
 
 import { directusAssetUrl } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/siteSettings";
@@ -462,7 +461,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <SpecialOfferPopup />
     </main>
   );
 }

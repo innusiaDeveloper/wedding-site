@@ -232,29 +232,48 @@ export default async function VenuePage({
     };
   });
 
-  const facts: Array<{ label: string; value: string }> = [
-    { label: "Вместимость", value: venue.capacity ?? "—" },
-    {
-      label: "Выездная регистрация",
-      value: venue.ceremony ? "Да" : "Нет",
-    },
-    { label: "Время / продление", value: venue.working_hours ?? "—" },
-    { label: "Номерной фонд", value: venue.rooms ?? "—" },
-    {
-      label: "Пиротехника",
-      value: venue.fireworks ? "Разрешена" : "Запрещена",
-    },
-    { label: "Средний чек", value: venue.avg_check ?? "—" },
-    { label: "Депозит закрытия", value: venue.buyout_deposit ?? "—" },
-    { label: "Аренда площадки", value: venue.venue_rent ?? "—" },
-    { label: "Сервис", value: venue.service ?? "—" },
-    { label: "Алкоголь", value: venue.alcohol ?? "—" },
-    { label: "Локация", value: venue.location ?? "Краснодар" },
-    {
-      label: "Формат",
-      value: "Условия уточняются индивидуально",
-    },
-  ];
+  const facts = [
+    venue.capacity?.trim()
+      ? { label: "Вместимость", value: venue.capacity.trim() }
+      : null,
+    venue.ceremony == null
+      ? null
+      : {
+          label: "Выездная регистрация",
+          value: venue.ceremony ? "Да" : "Нет",
+        },
+    venue.working_hours?.trim()
+      ? { label: "Время / продление", value: venue.working_hours.trim() }
+      : null,
+    venue.rooms?.trim()
+      ? { label: "Номерной фонд", value: venue.rooms.trim() }
+      : null,
+    venue.fireworks == null
+      ? null
+      : {
+          label: "Пиротехника",
+          value: venue.fireworks ? "Разрешена" : "Запрещена",
+        },
+    venue.avg_check?.trim()
+      ? { label: "Средний чек", value: venue.avg_check.trim() }
+      : null,
+    venue.buyout_deposit?.trim()
+      ? { label: "Депозит закрытия", value: venue.buyout_deposit.trim() }
+      : null,
+    venue.venue_rent?.trim()
+      ? { label: "Аренда площадки", value: venue.venue_rent.trim() }
+      : null,
+    venue.service?.trim()
+      ? { label: "Сервис", value: venue.service.trim() }
+      : null,
+    venue.alcohol?.trim()
+      ? { label: "Алкоголь", value: venue.alcohol.trim() }
+      : null,
+    venue.location?.trim()
+      ? { label: "Локация", value: venue.location.trim() }
+      : null,
+    { label: "Формат", value: "Условия уточняются индивидуально" },
+  ].filter((fact): fact is { label: string; value: string } => fact !== null);
 
   const websiteUrl = venue.website_url?.trim() || null;
 
