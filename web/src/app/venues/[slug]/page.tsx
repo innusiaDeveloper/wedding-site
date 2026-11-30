@@ -280,7 +280,7 @@ export default async function VenuePage({
   return (
     <main className="min-h-screen bg-brand-paper text-brand-dark">
       <div className="mx-auto max-w-7xl px-5 py-10 sm:py-12">
-        <div className="flex items-center justify-between gap-4">
+        <div>
           <Link
             href="/venues"
             className="
@@ -295,12 +295,6 @@ export default async function VenuePage({
             <span aria-hidden>←</span>
             Все площадки
           </Link>
-
-          <div className="hidden items-center gap-2 text-xs font-ui text-brand-brown sm:flex">
-            <span className="rounded-full border border-brand-dark/10 bg-brand-olive/10 px-3 py-1">
-              {venue.slug}
-            </span>
-          </div>
         </div>
 
         <header className="relative mt-8 overflow-hidden rounded-[2rem] border border-brand-dark/10 shadow-[0_18px_55px_rgba(0,0,0,0.08)]">
