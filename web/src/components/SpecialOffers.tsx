@@ -36,7 +36,7 @@ export function SpecialOffers() {
 
         <article
           className="
-            group relative mx-auto max-w-4xl overflow-hidden
+            group relative max-w-4xl overflow-hidden
             rounded-[2.25rem]
             border border-brand-dark/10
             bg-white
@@ -52,7 +52,7 @@ export function SpecialOffers() {
         >
           <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-brand-olive/10 blur-3xl transition-all duration-500 group-hover:bg-brand-olive/20" />
 
-          <div className="relative mx-auto flex min-h-[280px] max-w-2xl flex-col">
+          <div className="relative flex min-h-[280px] max-w-2xl flex-col">
             <div className="font-ui text-[10px] uppercase tracking-[0.18em] text-brand-brown/45">
               Особые условия
             </div>
