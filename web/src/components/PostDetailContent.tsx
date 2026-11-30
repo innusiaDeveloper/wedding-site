@@ -5,28 +5,21 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { directusAssetUrl } from "@/lib/seo";
-import type { Post, PostMedia } from "@/lib/posts";
+import {
+  getPostFileId,
+  getPostFileType,
+  isPostVideo,
+  sortPostMedia,
+  type Post,
+} from "@/lib/posts";
 
 type Slide = {
   id: number;
   type: string;
   fileUrl: string;
   posterUrl: string | undefined;
+  mimeType: string | undefined;
 };
-
-function sortMedia(media: PostMedia[]) {
-  return [...media].sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
-}
-
-function isVideoType(type?: string | null) {
-  const value = (type ?? "").toLowerCase();
-
-  return (
-    value.includes("video") ||
-    value.includes("видео") ||
-    value.includes("reels")
-  );
-}
 
 export function PostDetailContent({
   post,
@@ -35,23 +28,22 @@ export function PostDetailContent({
   post: Post;
   compact?: boolean;
 }) {
-  const media = useMemo(() => sortMedia(post.media ?? []), [post.media]);
+  const media = useMemo(() => sortPostMedia(post.media), [post.media]);
 
   const slides = useMemo<Slide[]>(() => {
     return media
       .map((item) => {
-        const fileId =
-          typeof item.file === "string" ? item.file : item.file?.id;
+        const fileId = getPostFileId(item.file);
 
         if (!fileId) return null;
 
-        const posterId =
-          typeof item.poster === "string" ? item.poster : item.poster?.id;
+        const posterId = getPostFileId(item.poster);
 
         return {
           id: item.id,
           type: item.type ?? "",
           fileUrl: directusAssetUrl(fileId),
+          mimeType: getPostFileType(item.file) ?? undefined,
           posterUrl: posterId
             ? directusAssetUrl(posterId, {
                 width: 900,
@@ -82,7 +74,7 @@ export function PostDetailContent({
           {active ? (
             <>
               <div className="relative h-full w-full">
-                {isVideoType(active.type) ? (
+                {isPostVideo(active.type) ? (
                   <video
                     key={active.id}
                     poster={active.posterUrl}
@@ -91,7 +83,7 @@ export function PostDetailContent({
                     preload="none"
                     className="h-full w-full bg-black object-contain"
                   >
-                    <source src={active.fileUrl} type="video/mp4" />
+                    <source src={active.fileUrl} type={active.mimeType} />
                   </video>
                 ) : (
                   <Image
@@ -166,7 +158,7 @@ export function PostDetailContent({
                           : "border-brand-dark/10",
                       ].join(" ")}
                     >
-                      {isVideoType(slide.type) ? (
+                      {isPostVideo(slide.type) ? (
                         slide.posterUrl ? (
                           <Image
                             src={slide.posterUrl}
@@ -190,7 +182,7 @@ export function PostDetailContent({
                         />
                       )}
 
-                      {isVideoType(slide.type) ? (
+                      {isPostVideo(slide.type) ? (
                         <span className="absolute inset-0 grid place-items-center text-white">
                           ▶
                         </span>
@@ -237,7 +229,7 @@ export function PostDetailContent({
         ) : (
           <div className="grid gap-8 sm:grid-cols-2">
             {slides.map((slide) =>
-              isVideoType(slide.type) ? (
+              isPostVideo(slide.type) ? (
                 <video
                   key={slide.id}
                   poster={slide.posterUrl}
@@ -246,7 +238,7 @@ export function PostDetailContent({
                   preload="none"
                   className="aspect-[9/16] w-full rounded-[2rem] bg-black object-cover"
                 >
-                  <source src={slide.fileUrl} type="video/mp4" />
+                  <source src={slide.fileUrl} type={slide.mimeType} />
                 </video>
               ) : (
                 <div

@@ -2,9 +2,15 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 import { directusAssetUrl } from "@/lib/seo";
-import type { Post, PostMedia } from "@/lib/posts";
+import {
+  getPostFileId,
+  isPostVideo,
+  sortPostMedia,
+  type Post,
+} from "@/lib/posts";
 
 type FeedSlide = {
   id: number;
@@ -14,33 +20,14 @@ type FeedSlide = {
   alt: string;
 };
 
-function isVideoType(type?: string | null) {
-  const value = (type ?? "").toLowerCase();
-
-  return (
-    value.includes("video") ||
-    value.includes("видео") ||
-    value.includes("reels")
-  );
-}
-
-function getFileId(value: string | { id: string } | null | undefined) {
-  if (!value) return null;
-  return typeof value === "string" ? value : value.id;
-}
-
-function sortMedia(media: PostMedia[]) {
-  return [...media].sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
-}
-
 function makeSlides(post: Post): FeedSlide[] {
-  return sortMedia(post.media ?? [])
+  return sortPostMedia(post.media)
     .map((item) => {
-      const fileId = getFileId(item.file);
+      const fileId = getPostFileId(item.file);
       if (!fileId) return null;
 
-      const posterId = getFileId(item.poster);
-      const isVideo = isVideoType(item.type);
+      const posterId = getPostFileId(item.poster);
+      const isVideo = isPostVideo(item.type);
 
       return {
         id: item.id,
@@ -178,6 +165,16 @@ function PostCard({ post }: { post: Post }) {
             Описание отсутствует
           </p>
         )}
+
+        {post.slug ? (
+          <Link
+            href={`/posts/${post.slug}`}
+            className="mt-5 inline-flex items-center gap-2 font-ui text-sm font-medium text-brand-dark transition-colors hover:text-brand-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/35"
+          >
+            Открыть публикацию
+            <span aria-hidden="true">→</span>
+          </Link>
+        ) : null}
       </div>
     </article>
   );

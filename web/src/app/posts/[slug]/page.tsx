@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { getPostBySlugWithMedia } from "@/lib/posts";
+import {
+  getPostBySlugWithMedia,
+  getPostCover,
+  getPostFileId,
+  isPostVideo,
+} from "@/lib/posts";
 import { PostDetailContent } from "@/components/PostDetailContent";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, directusAssetUrl } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -33,6 +38,18 @@ export async function generateMetadata({
     `${title}. Свадебные проекты, идеи и вдохновение от свадебного организатора Александры Пирог.`;
 
   const url = absoluteUrl(`/posts/${postSlug}`);
+  const cover = getPostCover(post);
+  const coverId = isPostVideo(cover?.type)
+    ? getPostFileId(cover?.poster)
+    : getPostFileId(cover?.file);
+  const image = coverId
+    ? directusAssetUrl(coverId, {
+        width: 1200,
+        height: 630,
+        quality: 85,
+        fit: "cover",
+      })
+    : undefined;
 
   return {
     title,
@@ -49,12 +66,16 @@ export async function generateMetadata({
       url,
       siteName: "Александра Пирог",
       locale: "ru_RU",
+      images: image
+        ? [{ url: image, width: 1200, height: 630, alt: title }]
+        : undefined,
     },
 
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: image ? [image] : undefined,
     },
   };
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 import { usePathname } from "next/navigation";
 
@@ -108,10 +109,13 @@ export function Header({ logoDesktopUrl, logoMobileUrl }: Props) {
                 <>
                   {logoMobileUrl || logoDesktopUrl ? (
                     <div className="relative block h-20 w-40 overflow-visible lg:hidden">
-                      <img
+                      <Image
                         src={logoMobileUrl ?? logoDesktopUrl ?? ""}
                         alt="ALEKSANDRA PIROG"
-                        loading="eager"
+                        fill
+                        priority
+                        unoptimized
+                        sizes="160px"
                         draggable={false}
                         className="h-full w-full scale-[1.12] object-contain object-left"
                       />
@@ -121,10 +125,13 @@ export function Header({ logoDesktopUrl, logoMobileUrl }: Props) {
                   {logoDesktopUrl ? (
                     <div className="relative hidden h-20 w-[clamp(300px,32vw,430px)] overflow-visible lg:block lg:h-24">
                       {" "}
-                      <img
+                      <Image
                         src={logoDesktopUrl}
                         alt="ALEKSANDRA PIROG"
-                        loading="eager"
+                        fill
+                        priority
+                        unoptimized
+                        sizes="430px"
                         draggable={false}
                         className="
                           h-full w-full

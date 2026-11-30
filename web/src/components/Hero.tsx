@@ -11,7 +11,6 @@ type Props = {
   secondaryHref?: string;
   secondaryLabel?: string;
   phone?: string;
-  phoneLabel?: string;
 };
 
 export function Hero({
@@ -24,7 +23,6 @@ export function Hero({
   secondaryHref = "#about",
   secondaryLabel = "Обо мне",
   phone = "+7 964 890-83-41",
-  phoneLabel = "Бесплатная консультация",
 }: Props) {
   const phoneHref = `tel:${phone.replace(/[^\d+]/g, "")}`;
 

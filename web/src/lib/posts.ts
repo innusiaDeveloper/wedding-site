@@ -1,6 +1,6 @@
 import { directusFetch } from "@/lib/directus";
 
-type FileRef = {
+export type PostFileRef = {
   id: string;
   type?: string | null;
 };
@@ -13,8 +13,8 @@ export type PostMedia = {
   sort?: number | null;
   is_cover?: boolean | null;
 
-  file: FileRef | string;
-  poster?: FileRef | string | null;
+  file?: PostFileRef | string | null;
+  poster?: PostFileRef | string | null;
 };
 
 export type Post = {
@@ -60,6 +60,38 @@ function isValidPost(post: Post) {
   );
 }
 
+export function getPostFileId(
+  file?: PostFileRef | string | null,
+): string | null {
+  if (!file) return null;
+  return typeof file === "string" ? file : file.id;
+}
+
+export function getPostFileType(
+  file?: PostFileRef | string | null,
+): string | null {
+  return typeof file === "string" ? null : (file?.type ?? null);
+}
+
+export function isPostVideo(type?: string | null) {
+  const value = (type ?? "").toLowerCase();
+
+  return (
+    value.includes("video") ||
+    value.includes("видео") ||
+    value.includes("reels")
+  );
+}
+
+export function sortPostMedia(media: PostMedia[] = []) {
+  return [...media].sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+}
+
+export function getPostCover(post: Post): PostMedia | null {
+  const media = sortPostMedia(post.media);
+  return media.find((item) => item.is_cover) ?? media[0] ?? null;
+}
+
 export async function getPostsWithMedia() {
   const params = new URLSearchParams();
 
@@ -72,11 +104,11 @@ export async function getPostsWithMedia() {
   params.set("sort", "-published_at,-id");
 
   params.set("deep[media][_sort]", "sort");
-  params.set("limit", "50");
+  params.set("limit", "-1");
 
   const res = await directusFetch<DirectusListResponse<Post[]>>(
     `/items/posts?${params.toString()}`,
-    { next: { revalidate: 3600 } },
+    { next: { revalidate: 60 } },
   );
 
   return (res.data ?? []).filter(isValidPost);
@@ -93,7 +125,7 @@ export async function getPostBySlugWithMedia(slug: string) {
 
   const res = await directusFetch<DirectusListResponse<Post[]>>(
     `/items/posts?${params.toString()}`,
-    { next: { revalidate: 3600 } },
+    { next: { revalidate: 60 } },
   );
 
   return res.data?.[0] ?? null;

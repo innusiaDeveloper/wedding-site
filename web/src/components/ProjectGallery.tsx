@@ -70,8 +70,16 @@ export function ProjectGallery({
       if (activeIndex === null) return;
 
       if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") goPrev();
-      if (e.key === "ArrowRight") goNext();
+      if (e.key === "ArrowLeft") {
+        setActiveIndex((prev) =>
+          prev === null ? 0 : prev === 0 ? safeImages.length - 1 : prev - 1,
+        );
+      }
+      if (e.key === "ArrowRight") {
+        setActiveIndex((prev) =>
+          prev === null ? 0 : prev === safeImages.length - 1 ? 0 : prev + 1,
+        );
+      }
     }
 
     window.addEventListener("keydown", onKeyDown);

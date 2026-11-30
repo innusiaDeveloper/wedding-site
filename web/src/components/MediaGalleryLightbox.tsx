@@ -44,8 +44,18 @@ export function MediaGalleryLightbox({
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") prev();
-      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") {
+        setOpenIndex((i) => {
+          if (i === null) return null;
+          return i === 0 ? items.length - 1 : i - 1;
+        });
+      }
+      if (e.key === "ArrowRight") {
+        setOpenIndex((i) => {
+          if (i === null) return null;
+          return i === items.length - 1 ? 0 : i + 1;
+        });
+      }
     };
 
     window.addEventListener("keydown", onKeyDown);
@@ -57,7 +67,7 @@ export function MediaGalleryLightbox({
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = originalOverflow;
     };
-  }, [openIndex]);
+  }, [items.length, openIndex]);
 
   if (!items.length) return null;
 

@@ -44,8 +44,12 @@ export function VenueGallery({
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") prev();
-      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") {
+        setIndex((i) => (i - 1 + safeImages.length) % safeImages.length);
+      }
+      if (e.key === "ArrowRight") {
+        setIndex((i) => (i + 1) % safeImages.length);
+      }
     };
 
     document.addEventListener("keydown", onKey);
